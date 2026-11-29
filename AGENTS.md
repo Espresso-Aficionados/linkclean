@@ -117,6 +117,40 @@ Tags are `vX.Y.Z` and the release tool has no major bump. Both kinds of release 
   committed, and the live suite's links file, deny list and output directories stay outside every
   git work tree. Committed harness results hold no Discord IDs, names, tokens or local paths.
 
+## Code Review Rules
+
+For whoever reviews a change here: Codex on a pull request, `codex-review`
+before a push, or a person. The rest of this file is context for a review
+too.
+
+- **Findings only.** Do not change code, push commits or open pull requests.
+- **Correctness first.** Wrong behaviour, an unhandled failure path, a race,
+  a change that does not do what its description says. Style belongs to the
+  linters.
+- **Read past the diff:** the callers of what changed, the tests that cover
+  it and the docs that describe it. A doc the change leaves wrong is a
+  finding.
+- **Check what the change assumes about an external API, tool or
+  dependency** against its documentation or source, and say when you could
+  not.
+- **A behaviour change needs a test that fails without it.** Say when there
+  is none.
+- **What this file calls deliberate is not a defect.** If the decision
+  itself looks wrong, raise it as a question.
+
+### Dependabot pull requests
+
+Addressed to Codex's review on GitHub, and to nobody else.
+
+- Do not review a pull request that Dependabot opened: author
+  `dependabot[bot]`, branch `dependabot/...`. The dependency gate
+  (`sadbox/dep-review`, called from `.github/workflows/dep-review.yaml`)
+  reads those updates and decides on them. Report no findings, and say in
+  one line that the pull request is left to the gate.
+- This goes by who opened the pull request, not by what it changes. A
+  dependency update that a person or another agent opened is reviewed like
+  any other change. If you cannot tell who opened it, review it.
+
 ## Where the detail lives
 
 - [README.md](README.md): usage, the command line, unshortening, how rule updates arrive, licenses.
