@@ -62,8 +62,9 @@ import (
 //     triggers workflow_run on workflows: [dep-review-trigger] plus
 //     schedule and workflow_dispatch, and one job calling sadbox/dep-review's
 //     gate.yml at a 40-hex commit SHA. Its secrets: mapping, and only its
-//     DEP_REVIEW_APP_KEY, PUSHOVER_APP_TOKEN and PUSHOVER_USER_KEY lines of
-//     the form NAME: ${{ secrets.NAME }}, are exempt from
+//     DEP_REVIEW_APP_KEY, DEP_REVIEW_REBASE_TOKEN, PUSHOVER_APP_TOKEN and
+//     PUSHOVER_USER_KEY lines of the form NAME: ${{ secrets.NAME }}, are
+//     exempt from
 //     secrets-outside-alert and secrets-not-step-env; every other rule
 //     still applies there, and .yml is not that file.
 //   - on-unparsed, yaml-unsupported: a form the scan cannot read.
@@ -905,7 +906,7 @@ const wfGateFile = "dep-review.yaml"
 
 // wfGateSecrets are the secrets the gate call may pass, each as
 // NAME: ${{ secrets.NAME }}.
-var wfGateSecrets = []string{"DEP_REVIEW_APP_KEY", "PUSHOVER_APP_TOKEN", "PUSHOVER_USER_KEY"}
+var wfGateSecrets = []string{"DEP_REVIEW_APP_KEY", "DEP_REVIEW_REBASE_TOKEN", "PUSHOVER_APP_TOKEN", "PUSHOVER_USER_KEY"}
 
 // wfGateUsesRe is the gate's reusable workflow, pinned by commit.
 var wfGateUsesRe = regexp.MustCompile(`^sadbox/dep-review/\.github/workflows/gate\.yml@[0-9a-f]{40}$`)
