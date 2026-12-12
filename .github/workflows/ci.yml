@@ -8,7 +8,7 @@ jobs:
   # go test -race, golangci-lint and govulncheck, per Go version, on
   # linux/amd64 and linux/arm64. test keeps every check go.yml does not run.
   go:
-    uses: sadbox/ci/.github/workflows/go.yml@9a1c301fbd4aa98acb51bca920655731541b0415 # v0.7.1
+    uses: sadbox/ci/.github/workflows/go.yml@7b788dd697e1f5b2ac582cd9e866e9be9eefc098 # v0.8.1
     permissions: {contents: read}
     with:
       go-versions: '["1.26.x", "stable"]'
@@ -75,5 +75,5 @@ jobs:
   # sadbox/ci's linters: actionlint, zizmor and gh actions-lock --verify here
   # (the others find no files for them and are skipped).
   lint:
-    uses: sadbox/ci/.github/workflows/lint.yml@9a1c301fbd4aa98acb51bca920655731541b0415 # v0.7.1
+    uses: sadbox/ci/.github/workflows/lint.yml@7b788dd697e1f5b2ac582cd9e866e9be9eefc098 # v0.8.1
     permissions: {contents: read}
